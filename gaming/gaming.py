@@ -1,10 +1,12 @@
 import pygame #menyiapkan modul pygame
 from pygame.locals import * #menyiapkan modul pygame.locals
 from sys import exit #menyiapkan modul exit
+from pathlib import Path
 from images import * #menyiapkan modul images
 
 WIDTH, HEIGHT = 1440, 800
 padding = 20
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT)) #set ukuran window
 pygame.init() #always need to initialize pygame 
@@ -15,7 +17,7 @@ clock = pygame.time.Clock() #perform bikin stabil
 font = pygame.font.Font(None, 30)  # Set the font and size for the text
 
 def load_fullscreen(path):
-    img = pygame.image.load(path).convert()
+    img = pygame.image.load(BASE_DIR / path).convert()
     scale = max(WIDTH / img.get_width(), HEIGHT / img.get_height())
     new_width = round(img.get_width() * scale)
     new_height = round(img.get_height() * scale)
@@ -37,7 +39,7 @@ background = load_fullscreen("gaming/images/park.jpeg")  # Load the background i
 window.blit(background, (0,0))  # Display the background image
 
 def load_character(path, height):
-    img = pygame.image.load(path).convert_alpha()
+    img = pygame.image.load(BASE_DIR / path).convert_alpha()
     width = round(img.get_width() * height / img.get_height())
     return pygame.transform.scale(img, (width, height))
 
