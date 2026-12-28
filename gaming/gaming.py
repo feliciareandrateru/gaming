@@ -16,17 +16,12 @@ font = pygame.font.Font(None, 30)  # Set the font and size for the text
 
 def load_fullscreen(path):
     img = pygame.image.load(path).convert()
-    img_ratio = img.get_width() / img.get_height()
-    screen_ratio = WIDTH / HEIGHT
-    if img_ratio > screen_ratio:
-        new_width = WIDTH
-        new_height = int(WIDTH / img_ratio)
-    else:
-        new_height = HEIGHT
-        new_width = int(HEIGHT * img_ratio)
+    scale = max(WIDTH / img.get_width(), HEIGHT / img.get_height())
+    new_width = round(img.get_width() * scale)
+    new_height = round(img.get_height() * scale)
     img = pygame.transform.scale(img, (new_width, new_height))
-    x = (WIDTH - new_width) // 2
-    y = (HEIGHT - new_height) // 2
+    x = (new_width - WIDTH) // 2
+    y = (new_height - HEIGHT) // 2
     return img.subsurface((x, y, WIDTH, HEIGHT))
 
 #background_image = pygame.transform.scale(pygame.image.load("gaming/images/park.jpeg"), (WIDTH, HEIGHT))  # Load the background image   
@@ -41,10 +36,9 @@ background = load_fullscreen("gaming/images/park.jpeg")  # Load the background i
 
 window.blit(background, (0,0))  # Display the background image
 
-def load_character(path):
+def load_character(path, height):
     img = pygame.image.load(path).convert_alpha()
-    width = round(img.get_width() * img.get_height())
-    height = round(img.get_height() * img.get_width())
+    width = round(img.get_width() * height / img.get_height())
     return pygame.transform.scale(img, (width, height))
 
 fairy = load_character("gaming/images/fairy_Godmother.png", 300)  # Load the fairy character image
@@ -107,7 +101,7 @@ def draw_text_box(text):
 
 def fade_to(scene):
     fade_surface = pygame.Surface((WIDTH, HEIGHT))
-    fade.fill((255, 255, 255))
+    fade_surface.fill((255, 255, 255))
 
     for a in range(0, 255, 5):
         fade_surface.set_alpha(a)
@@ -142,6 +136,7 @@ while True:
             pygame.quit()
             exit()
 
+    draw()
     draw_text_box("knock knock!") #draw text on the window
     pygame.display.update() #update the display
     clock.tick(60)  # Limit the frame rate to 60 FPS
