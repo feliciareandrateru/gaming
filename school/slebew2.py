@@ -1,0 +1,5 @@
+name = input("enter a name: ")
+print("length: ", len(name))
+print("First 3: ", name[0:3])
+print("Upper: ", name.upper())
+print("Lower: ", name.lower())
